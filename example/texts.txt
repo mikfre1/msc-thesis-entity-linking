@@ -1,0 +1,122 @@
+# The example corpus -- invented text, written for this repository.
+#
+# No sentence comes from a real document. The passages are in the style of the
+# three kinds of document the pipeline reads: publications (JATS XML, and one
+# PDF), lecture slides (PPTX) and safety data sheets (PDF, German and English).
+# example/make_example.py turns this file into a corpus folder and, once the
+# corpus is converted, into a gold set.
+#
+#   @ <document> | <folder> | <split>     starts a document; split is dev, test,
+#                                         or - for a document outside the gold set
+#   one paragraph per line                a section of a publication, a slide of a
+#                                         deck, a section of a safety data sheet;
+#                                         on a slide, "||" starts a new line
+#   [surface|type|concept|note]           a gold mention: type m (microorganism),
+#                                         a (antibiotic) or p (procedure); concept
+#                                         an NCIt code or NIL; note "broader" when
+#                                         the code is the closest broader concept
+
+@ pub-01 | IMM_Publication | dev
+Drug-resistant [Mycobacterium tuberculosis|m|C76370] remains a major challenge. Standard therapy combines [rifampicin|a|C811], [isoniazid|a|C600], [ethambutol|a|C61755] and [pyrazinamide|a|C29395] for two months, followed by four months of [rifampicin|a|C811] and [isoniazid|a|C600]. For [rifampicin|a|C811]-resistant disease, regimens built on [bedaquiline|a|C87658], [linezolid|a|C29158] and [moxifloxacin|a|C62052] are recommended.
+
+@ pub-02 | IMM_Publication | dev
+Strains and growth conditions. [M. tuberculosis H37Rv|m|C76370|broader] was grown in 7H9 broth supplemented with OADC at 37 °C. [Escherichia coli DH5α|m|C14206|broader] was used for cloning and grown in LB medium with 50 µg/ml [kanamycin|a|C65997] where required. Resistance of clinical isolates to [bedaquiline|a|C87658] and [clofazimine|a|C47456] was determined by the [resazurin microtitre assay|p|C85540|broader].
+
+@ pub-03 | IMM_Publication | dev
+The genus [Mycobacterium|m|C76369] comprises slow- and rapid-growing species. [Non-tuberculous mycobacteria|m|C76369|broader] such as [Mycobacterium abscessus|m|C86533] are intrinsically resistant to many antibiotics, which complicates treatment of pulmonary infections in patients with cystic fibrosis.
+
+@ pub-04 | IMM_Publication | dev
+Genomic DNA was extracted from overnight cultures and the promoter region was amplified by [PCR|p|C17003]. Transcript levels were quantified by [qPCR|p|C51962] relative to the housekeeping gene. Constructs were confirmed by [Sanger sequencing|p|C19641] before [electroporation|p|C15707] into [S. aureus RN4220|m|C50921|broader].
+
+@ pub-05 | IMM_Publication | dev
+Minimum inhibitory concentrations of [vancomycin|a|C925], [teicoplanin|a|C1412] and [daptomycin|a|C47470] were determined by [broth microdilution|p|C85540|broader] according to EUCAST guidelines. [Staphylococcus aureus ATCC 29213|m|C50921|broader] served as the quality control strain.
+
+@ pub-06 | IMM_Publication | test
+[Whole-genome sequencing|p|C101294] of 212 [Klebsiella pneumoniae|m|C86457] isolates revealed three dominant lineages. Resistance to [meropenem|a|C1160] was associated with the acquisition of a plasmid-borne carbapenemase gene, while [colistin|a|C65350] resistance arose through chromosomal mutations.
+
+@ pub-07 | IMM_Publication | test
+Bacteria were identified by [MALDI-TOF|p|C19935] mass spectrometry. [Antimicrobial susceptibility testing|p|C85540] was performed by [disk diffusion|p|C85595] on Mueller-Hinton agar, and [gentamicin|a|C519] and [ciprofloxacin|a|C375] results were interpreted with EUCAST breakpoints.
+
+@ pub-08 | IMM_Publication | test
+Luciferase reporter fusions were used to follow promoter activity. For [luciferase assays|p|C150876|broader], cultures were grown in the presence of [tetracycline|a|C865], harvested, and light emission was recorded in a luminometer. Growth in subinhibitory concentrations of [tunicamycin|a|NIL] was followed by optical density.
+
+@ pub-09 | IMM_Publication | test
+[Pseudomonas aeruginosa|m|C86696] forms biofilms on catheters and endotracheal tubes. Biofilm-embedded cells tolerate [ciprofloxacin|a|C375] and [gentamicin|a|C519] at concentrations far above the planktonic MIC, as shown by [confocal microscopy|p|C17753] and viable counts.
+
+@ pub-10 | IMM_Publication | test
+We screened 1,040 patients for [MRSA|m|C123515] carriage on admission. Nasal swabs were plated on chromogenic agar and suspect colonies were confirmed by [PCR|p|C17003] for mecA. Colonised patients received [mupirocin|a|C29271] and chlorhexidine washes.
+
+@ pub-11 | IMM_Publication | test
+Stool samples were tested for [Clostridioides difficile|m|C76276] toxin by [ELISA|p|C16553] and for the toxin B gene by [real-time PCR|p|C51962]. Patients with confirmed infection were treated with oral [vancomycin|a|C925] or [fidaxomicin|a|C66979].
+
+@ pub-12 | IMM_Publication | test
+[Legionella pneumophila|m|C86489] was isolated from hospital water outlets. Isolates were typed by [pulsed-field gel electrophoresis|p|C17426] and compared with the clinical isolate from the index patient, who had been treated with [azithromycin|a|C28844].
+
+@ pub-13 | IMM_Publication | test
+The mutant was complemented in trans and its growth was compared with the parental strain [E. coli K-12|m|C14206|broader]. Both strains were equally susceptible to [ampicillin|a|C239] and [chloramphenicol|a|C363], ruling out a general permeability defect.
+
+@ pub-14 | IMM_Publication | test
+Blood samples were collected by [venipuncture|p|C28221] and inoculated into aerobic and anaerobic bottles. Positive [blood cultures|p|C25300|broader] were examined by [Gram staining|p|C23014] and subcultured on blood agar. [Enterococcus faecium|m|C86369] was the most frequent isolate, followed by [Staphylococcus epidermidis|m|C86757].
+
+@ pub-15 | IMM_Publication | test
+Infections with [Candida auris|m|C221647] have been reported from more than forty countries. Unlike [Candida albicans|m|C77170], the species is frequently resistant to fluconazole and persists on surfaces despite routine cleaning.
+
+@ pub-16 | IMM_Publication | test
+Macrophages were infected with [Salmonella enterica serovar Typhimurium|m|C86927] at a multiplicity of infection of ten. Extracellular bacteria were killed with [gentamicin|a|C519], and intracellular survival was quantified by [flow cytometry|p|C16585] and colony counts.
+
+@ pub-17 | IMM_Publication | test
+Cell lysates were separated by [SDS-PAGE|p|C18150] and analysed by [western blotting|p|C16357]. Lysates of [Helicobacter pylori|m|C14289] grown on blood agar were included as positive controls.
+
+@ pub-18 | IMM_Publication | test
+Clinical isolates of [Acinetobacter baumannii|m|C202492] were resistant to [meropenem|a|C1160] and [piperacillin-tazobactam|a|C1530] but remained susceptible to [colistin|a|C65350]. [Agar dilution|p|C85555] confirmed the [colistin|a|C65350] MICs.
+
+@ pub-19 | IMM_Publication | test
+Direct detection of [SARS-CoV-2|m|C169076] and [influenza A virus|m|C53454] was performed by [RT-PCR|p|C18136] on nasopharyngeal swabs. Co-infections were rare.
+[Listeria monocytogenes strain EGD-e|m|C86502|broader] was grown in brain heart infusion broth. [Bacillus subtilis 168|m|C86167|broader] served as a non-pathogenic Gram-positive control in the invasion assays. Antibiotic production by [Streptomyces coelicolor|m|C14278|broader] was not detected under these conditions.
+
+@ pub-21 | IMM_Publication | test
+[Klebsiella pneumoniae|m|C86457] is a leading cause of hospital-acquired bloodstream infections. Strains that produce carbapenemases leave few treatment options, and [colistin|a|C65350] is often the last antibiotic that still works. We describe the resistance of bloodstream isolates collected over three years.
+Isolates and susceptibility testing. We collected 64 [K. pneumoniae|m|C86457] isolates from blood cultures at a tertiary care hospital. Species were identified by [MALDI-TOF|p|C19935]. The isolates were tested for resistance to [meropenem|a|C1160], [imipenem|a|C570] and [colistin|a|C65350] by [broth microdilution|p|C85701]. Carbapenemase genes were detected by [PCR|p|C17003], and [E. coli ATCC 25922|m|C14206|broader] served as the quality control strain.
+
+@ pub-22 | IMM_Publication | -
+Isolates of Klebsiella oxytoca and Klebsiella variicola were tested for meropenem resistance by disk diffusion. Klebsiella variicola was often misidentified by the older biochemical method, and resistance was rare in both species.
+
+@ pub-23 | IMM_Publication | -
+Patients with Klebsiella pneumoniae bacteraemia were treated with meropenem or with ceftazidime and avibactam. Mortality after 30 days was lower when the infection was treated early, and most patients were changed to oral therapy after a week.
+
+@ pub-24 | IMM_Publication | -
+Escherichia coli isolates from urine samples were tested by disk diffusion against meropenem, gentamicin and ciprofloxacin. Resistance to gentamicin was common, while all isolates were susceptible to meropenem.
+
+@ pub-25 | IMM_Publication | -
+Sputum samples were tested for Mycobacterium tuberculosis by PCR and by culture on solid media. Resistance to rifampicin was detected by the molecular assay in 12 of 210 samples.
+
+@ deck-1 | Lecture_Slides | dev
+Diagnostics of tuberculosis || [Microscopy|p|C16853]: fast, cheap, low sensitivity || [Culture|p|C25300] on solid and liquid media: gold standard, takes weeks || [Nucleic acid amplification tests|p|C20055]: detect [M. tuberculosis|m|C76370] and [rifampicin|a|C811] resistance within hours || [Auramine staining|p|C102599] is more sensitive than [Ziehl-Neelsen|p|C23010|broader]
+[Beta-lactams|a|C260] || [Penicillins|a|C1500] | [cephalosporins|a|C357] | [carbapenems|a|C260|broader] | [monobactams|a|C260|broader] || All inhibit cell wall synthesis || Resistance: beta-lactamases, e.g. ESBL and AmpC || Treatment of ESBL producers: [meropenem|a|C1160]
+Hospital-acquired infections || [MRSA|m|C123515] | [vancomycin|a|C925]-resistant [enterococci|m|C76311] | [Enterobacteriaceae|m|C85932] with carbapenemases || Screening: rectal swabs, [PCR|p|C17003] or selective agar || Isolation of colonised patients
+Identification workflow || Colony on agar plate → [MALDI-TOF|p|C19935] → species in minutes || Unknown spectra: [16S rRNA gene sequencing|p|C153598|broader] || Susceptibility: automated systems, [disk diffusion|p|C85595], [Etest|p|C85540|broader]
+Fungal pathogens || [Aspergillus fumigatus|m|C77182]: invasive aspergillosis in neutropenic patients || [Candida|m|C77163]: bloodstream infections, catheters || [Pneumocystis jirovecii|m|C117361]: pneumonia in HIV || Diagnosis: [biopsy|p|C15189] and [microscopy|p|C16853]
+
+@ deck-2 | Lecture_Slides | test
+Machine learning for susceptibility prediction || Input: [MALDI-TOF|p|C19935] spectra or [whole-genome sequencing|p|C101294] data || Output: susceptible or resistant to [ceftriaxone|a|C62020], [ciprofloxacin|a|C375], [amoxicillin|a|C237] || Evaluation: AUC-ROC, sensitivity, specificity
+Respiratory pathogens in children || [Streptococcus pneumoniae|m|C76384] | [Haemophilus influenzae|m|C86431] | [respiratory syncytial virus|m|C14267] || First-line oral therapy: [amoxicillin|a|C237] || Allergy to [penicillin|a|C1500]: [clindamycin|a|C377] or [doxycycline|a|C457] (older children)
+Sexually transmitted infections || [Chlamydia trachomatis|m|C86253]: [doxycycline|a|C457] || [Neisseria gonorrhoeae|m|C86603]: [ceftriaxone|a|C62020] || Diagnosis by [nucleic acid amplification test|p|C20055] from urine or swabs
+Antibiotic classes and targets || [Aminoglycosides|a|C2363]: 30S ribosome || [Macrolides|a|C261]: 50S ribosome || [Fluoroquinolones|a|C126712]: DNA gyrase || [Glycopeptides|a|C61101]: cell wall precursors
+Viral gastroenteritis || [Norovirus|m|C112362]: outbreaks in hospitals and cruise ships || [Rotavirus|m|C77199]: infants, vaccine available || Diagnosis: [RT-PCR|p|C18136] from stool
+
+@ deck-3 | Lecture_Slides | -
+Antibiotic resistance || Bacteria become resistant to antibiotics by mutation or by taking up resistance genes. || Methods to test resistance: disk diffusion, broth dilution, gradient strips. || The treatment of a patient follows the result of the test.
+
+@ sds-1 | Data Safety Sheets | dev
+ABSCHNITT 1: Bezeichnung des Stoffs bzw. des Gemischs. Verwendung: Reagenz für die [Resistenztestung|p|C85540] von Bakterien im Labor. Enthält [Vancomycin|a|C925] in Pulverform. Nur für die In-vitro-Diagnostik.
+ABSCHNITT 2: Mögliche Gefahren. Das Gemisch enthält [Gentamicin|a|C519]. Kann bei Einatmen Allergie, asthmaartige Symptome oder Atembeschwerden verursachen. Didecyldimethylammoniumchlorid: Verursacht schwere Verätzungen der Haut.
+ABSCHNITT 7: Handhabung und Lagerung. Proben aus [Blutkulturen|p|C25300|broader] sind als potentiell infektiös zu behandeln. Arbeiten mit [Mycobacterium tuberculosis|m|C76370] nur in Labors der Schutzstufe 3. Abfälle vor der Entsorgung durch [Sterilisation|p|C84382] im Autoklaven inaktivieren.
+
+@ sds-2 | Data Safety Sheets | test
+ABSCHNITT 1: Verwendung des Stoffs. Nachweis von [SARS-CoV-2|m|C169076] mittels [PCR|p|C17003] aus Abstrichen. Der Kit enthält Primer, Sonden und einen Mastermix; keine infektiösen Bestandteile.
+ABSCHNITT 3: Zusammensetzung. Nährmedium für die Anzucht von [Salmonella|m|C76380] und anderen [Enterobacteriaceae|m|C85932]. Enthält Natriumdesoxycholat und Brillantgrün. Das Medium ist nicht als gefährlich eingestuft.
+ABSCHNITT 11: Toxikologische Angaben. Keine Daten für das Gemisch verfügbar. [Amoxicillin|a|C237]: LD50 oral Ratte > 5000 mg/kg. Das Reagenz wird für den Nachweis von [Aspergillus|m|C77180]-Antigen im Serum mittels [ELISA|p|C16553] verwendet.
+
+@ sds-3 | Data Safety Sheets | test
+SECTION 1: Identification. Product use: control strain for [antimicrobial susceptibility testing|p|C85540]. Contains lyophilised [Escherichia coli ATCC 25922|m|C14206|broader] and [Enterococcus faecalis ATCC 29212|m|C86368|broader]. Risk group 2 organisms: handle under biosafety level 2.
+SECTION 8: Exposure controls. Wear gloves and eye protection. Components: [ciprofloxacin|a|C375] disc, 5 µg; [tetracycline|a|C865] disc, 30 µg. For use in [disk diffusion|p|C85595] only.

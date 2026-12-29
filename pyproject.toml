@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microbiology-entity-linking"
+version = "1.0.0"
+description = "Entity linking for microbiology text: recognition, NCIt linking and retrieval"
+requires-python = ">=3.10"
+
+dependencies = [
+    "pyyaml>=6.0",
+    # PDFs. PyMuPDF rather than pypdf because get_text("blocks", sort=True)
+    # returns reading-order blocks with bounding boxes, which is what the
+    # block schema needs. AGPL-3.0.
+    "pymupdf>=1.24",
+    # Publication XML. lxml for real XPath, parsed with resolve_entities=False
+    # and no_network=True; see converters/imm_xml.py.
+    "lxml>=5.0",
+    "python-pptx>=1.0",     # lecture slides
+    "python-docx>=1.1",     # auxiliary phrase lists of the safety data sheets
+    "openpyxl>=3.1",        # auxiliary chemical inventories
+    # Two language identifiers on purpose: different methods, different
+    # failure modes. Pinned exactly: the models ship inside the releases, so a
+    # version bump silently changes the language split.
+    "lingua-language-detector==2.2.0",
+    "py3langid==0.3.0",
+]
+
+[project.optional-dependencies]
+# Recognition, linking and retrieval. torch is NOT listed: install the build
+# that matches the machine's GPU first (see the README).
+models = ["gliner==0.2.28", "transformers==5.13.1", "huggingface-hub==1.27.0", "numpy"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

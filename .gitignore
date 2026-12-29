@@ -1,0 +1,33 @@
+# Nothing the pipeline writes is ever committed. The records, the recognized
+# mentions and the corpus run hold, or point into, document text, so a work
+# directory must never end up inside this repository (the pipeline refuses a
+# work_root here; these rules are the second line of defence).
+outputs/
+reports/
+records/
+kb/
+config.yaml
+*_work/
+work/
+
+# SNOMED CT is licensed (UMLS / NLM) and must not be redistributed.
+SnomedCT_*/
+*.RRF
+UTS_API_KEY*
+
+# The gold set and the question set hold, or were written from, document text.
+gold_*.jsonl
+pages.jsonl
+questions_final.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# The synthetic fixtures ARE committed: every byte is invented by
+# tests/make_fixtures.py.
+!tests/fixtures/

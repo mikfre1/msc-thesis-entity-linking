@@ -1,0 +1,5 @@
+rec_id,title,status,fulltext_kind,fulltext_source,license,oa_status,year,doctype
+R0001,Invented susceptibility patterns,retrieved,xml,europepmc,cc-by,gold,2019,research-article
+R0002,Ein erfundener Beitrag,retrieved,pdf,publisher,none,closed,2020,research-article
+R0003,A record with no abstract,abstract_only,,,,green,2021,research-article
+R0004,A record with no abstract field,not_retrieved,,,,closed,2021,review

@@ -1,0 +1,35 @@
+# Configuration for a run on the real corpus. Copy it to config.yaml (or pass
+# it with --config) and set the two paths. Every other setting defaults to the
+# value the thesis used (pipeline/config.py, DEFAULTS); set one here only to
+# change it, and the report of every step prints the values in force.
+#
+# Relative paths are resolved against this file. Quote any path with a space.
+
+# The folder that holds the corpus folders (IMM_Publication, Lecture_Slides,
+# Data Safety Sheets, and the others the inventory counts). Read only.
+data_root: "/path/to/corpus"
+
+# Where everything is written: records, recognized mentions, links, reports.
+# The records hold document text: keep work_root outside this repository and
+# outside data_root (the pipeline refuses both).
+work_root: "/path/to/work"
+
+# The ontologies. Unset, they are looked for where `python -m pipeline
+# fetch-kb` puts them, under <work_root>/kb.
+# kb:
+#   ncit_thesaurus: "/path/to/Thesaurus.txt"   # NCI Thesaurus, flat file
+#   ncbi_names: "/path/to/names.dmp"           # NCBI Taxonomy, coverage study only
+#   snomed_release: "/path/to/snomed"          # SNOMED CT, coverage study only
+
+# The gold set and the question set are inputs, not produced by the pipeline
+# (see the README for their format): the gold files go to
+# <work_root>/outputs/gold/, the questions where this points.
+# retrieval:
+#   questions: "/path/to/questions_final.jsonl"
+
+# GPU. "auto" uses one when there is one.
+# ner:
+#   device: auto
+#   batch_size: 8        # lower it if the GPU runs out of memory
+# link:
+#   device: auto

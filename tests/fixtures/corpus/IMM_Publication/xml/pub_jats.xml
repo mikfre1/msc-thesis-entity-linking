@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="research-article">
+  <front>
+    <article-meta>
+      <title-group>
+        <article-title>Invented susceptibility patterns in clinical isolates</article-title>
+      </title-group>
+      <abstract>
+        <p>Susceptibility of the recovered isolates was determined by broth microdilution according to the laboratory standard operating procedure.</p>
+      </abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec id="s1">
+      <title>Introduction</title>
+      <p>Escherichia coli reference strains were included on every plate as an internal control, and ampicillin served as the comparator agent.</p>
+      <p>Die Empfindlichkeit der isolierten Staemme wurde mittels Bouillon-Mikrodilution nach der Standardarbeitsanweisung bestimmt.</p>
+    </sec>
+    <sec id="s2">
+      <title>Materials and methods</title>
+      <p>Growth was recorded after eighteen hours of incubation at thirty-seven degrees, and the plates were read independently by two technicians.</p>
+      <table-wrap id="t1">
+        <label>Table 1</label>
+        <caption><p>Minimum inhibitory concentrations of the tested agents.</p></caption>
+        <table>
+          <thead><tr><th>Strain</th><th>Agent</th><th>MIC</th></tr></thead>
+          <tbody>
+            <tr><td>E. coli</td><td>Ampicillin</td><td>8</td></tr>
+            <tr><td>S. aureus</td><td>Ampicillin</td><td>0.5</td></tr>
+          </tbody>
+        </table>
+      </table-wrap>
+      <fig id="f1">
+        <label>Figure 1</label>
+        <caption><p>Distribution of recorded inhibition diameters.</p></caption>
+      </fig>
+    </sec>
+  </body>
+  <back>
+    <ref-list>
+      <title>References</title>
+      <ref id="r1"><mixed-citation>Musterfrau A. Invented Journal. 2019;4:11-18.</mixed-citation></ref>
+      <ref id="r2"><mixed-citation>Beispiel B. Another Invented Source. 2021;7:3-9.</mixed-citation></ref>
+    </ref-list>
+  </back>
+</article>
