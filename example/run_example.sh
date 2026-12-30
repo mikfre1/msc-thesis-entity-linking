@@ -8,7 +8,7 @@
 # Set NCIT to an existing Thesaurus.txt to skip its download.
 #
 # Needs the packages of requirements.txt and torch. Downloads NCIt (about
-# 100 MB) and the five models (about 8 GB) on the first run. On a CPU the
+# 17 MB) and the five models (about 10 GB) on the first run. On a CPU the
 # whole run takes about an hour, most of it encoding NCIt's names for SapBERT
 # and BioLORD; a GPU makes it minutes.
 set -euo pipefail

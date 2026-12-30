@@ -1,7 +1,7 @@
 """Every converter honours the contract its documentation is generated from.
 
-``docs/converters.md`` is built from these docstrings, so a docstring that is
-missing a field publishes a gap, and a docstring that is *wrong* publishes a
+A converter's docstring is its documentation, so a docstring that is
+missing a field leaves a gap, and a docstring that is *wrong* states a
 falsehood. The second is worse and it has already happened once: ``imm_pdf``
 claimed to emit ``heading`` blocks, which it never did, and the claim sat in
 the generated documentation until the table was read.

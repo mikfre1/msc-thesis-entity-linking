@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "microbiology-entity-linking"
 version = "1.0.0"
 description = "Entity linking for microbiology text: recognition, NCIt linking and retrieval"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 
 dependencies = [
     "pyyaml>=6.0",

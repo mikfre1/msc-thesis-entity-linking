@@ -263,10 +263,10 @@ class Candidates:
     def fits(self, concept: str, etype: str) -> bool:
         """Whether a concept is of the kind the entity type asks for: in the
         type's NCIt branch (``coverage.fit``), or of one of the
-        semantic types the gold guidelines accept for it (``link.kinds``,
-        docs/gold_guidelines.md section 4). The branch alone misses lab
-        techniques NCIt files elsewhere -- MALDI-TOF, ELISA, SDS-PAGE are
-        Laboratory Procedures outside *Intervention or Procedure*."""
+        semantic types the gold guidelines accept for it (``link.kinds``).
+        The branch alone misses lab techniques NCIt files elsewhere --
+        MALDI-TOF, ELISA, SDS-PAGE are Laboratory Procedures outside
+        *Intervention or Procedure*."""
         members = self.target.fits.get(etype)
         if members is None or concept in members:
             return True

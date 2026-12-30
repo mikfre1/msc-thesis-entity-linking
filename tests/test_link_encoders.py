@@ -138,7 +138,7 @@ def test_the_report_sweeps_every_threshold_and_applies_the_dev_choice_to_test(wo
     for name in ("simple GLinker", "enhanced GLinker"):
         assert f"{name}, NIL < " in body
     # the encoders alone: as reported (0.9) and as first run, with no threshold
-    for name in ("SapBERT alone", "BioLORD alone"):
+    for name in ("simple SapBERT", "simple BioLORD"):
         assert f"{name}, reported" in body and f"{name}, first run (no NIL)" in body
         assert f"{name}, NIL < " not in body
     assert "simple GLinker, reported" in body
@@ -166,7 +166,7 @@ def test_there_are_eight_approaches_named_as_in_the_thesis(work):
     names = [n for n, _f in X.approaches(s, E.settings_from(work).models)]
     assert names == ["simple dictionary", "simple GLinker", "enhanced dictionary",
                      "enhanced GLinker", "enhanced GLinker + SapBERT", "enhanced GLinker + BioLORD",
-                     "SapBERT alone", "BioLORD alone"]
+                     "simple SapBERT", "simple BioLORD"]
 
 
 # --------------------------------------------------------------------------

@@ -153,12 +153,12 @@ def cmd_stats(args: argparse.Namespace) -> int:
 
 
 def cmd_fetch_kb(args: argparse.Namespace) -> int:
-    from pipeline.fetchkb import SNOMED_RELEASE, fetch, status_lines
+    from pipeline.fetchkb import NCIT_RELEASE, SNOMED_RELEASE, fetch, status_lines
 
     cfg = _config(args)
     lines = fetch(cfg, args.kb, api_key=args.api_key or os.environ.get("UTS_API_KEY"),
                   release=args.release or SNOMED_RELEASE, force=args.force,
-                  keep_archive=args.keep_archive)
+                  keep_archive=args.keep_archive, ncit_release=args.ncit_release or NCIT_RELEASE)
     print("\nfetched:")
     for line in lines:
         print(f"  {line}")
@@ -440,6 +440,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="default: NCIt. snomed needs a UMLS licence and --api-key.")
     p.add_argument("--api-key", default=None, help="UTS API key (or $UTS_API_KEY)")
     p.add_argument("--release", default=None, help="SNOMED release date, e.g. 20260801")
+    p.add_argument("--ncit-release", default=None,
+                   help="NCIt release, e.g. 26.08e (the default), or latest")
     p.add_argument("--force", action="store_true", help="download again")
     p.add_argument("--keep-archive", action="store_true", help="keep the downloaded archive")
     p.set_defaults(fn=cmd_fetch_kb)

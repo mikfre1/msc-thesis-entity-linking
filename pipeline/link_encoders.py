@@ -5,9 +5,9 @@ The four approaches of ``link`` gain two encoders, each in two roles:
 - **enhanced GLinker + SapBERT** and **enhanced GLinker + BioLORD**: the
   encoder's nearest NCIt concepts are one more source of candidates, the last
   group of the cascade, and GLinker's model chooses among them;
-- **SapBERT alone** and **BioLORD alone** (simple SapBERT and simple BioLORD
-  in the thesis): the encoder's nearest concept is the answer, NIL below a
-  cosine of ``ALONE_THRESHOLD`` = 0.9.
+- **simple SapBERT** and **simple BioLORD**, an encoder alone: the encoder's
+  nearest concept is the answer, NIL below a cosine of ``ALONE_THRESHOLD`` =
+  0.9.
 
 How:
 
@@ -202,7 +202,7 @@ def approaches(s: L.LinkSettings, models: Sequence[E.Model]) -> list[tuple[str, 
     then each encoder with enhanced GLinker, then each on its own."""
     return (L.approaches()
             + [(f"{L.ENHANCED_GLINKER} + {short_name(m)}", plus(m.key)) for m in models]
-            + [(f"{short_name(m)} alone", alone(m.key)) for m in models])
+            + [(f"simple {short_name(m)}", alone(m.key)) for m in models])
 
 
 # --------------------------------------------------------------------------
@@ -593,7 +593,7 @@ def thresholded(models: Sequence[E.Model]) -> list[tuple[str, str, Callable[[flo
         return lambda t: (lambda r, _t: L.answer(name, r, t))
     return ([(L.SIMPLE_GLINKER, "GLinker's score", glinker(L.SIMPLE_GLINKER)),
              (L.ENHANCED_GLINKER, "GLinker's score", glinker(L.ENHANCED_GLINKER))]
-            + [(f"{short_name(m)} alone", "cosine", lambda t, k=m.key: alone_at(k, t))
+            + [(f"simple {short_name(m)}", "cosine", lambda t, k=m.key: alone_at(k, t))
                for m in models])
 
 
@@ -635,7 +635,7 @@ def sweep_lines(results: dict[str, L.LinkResult], models: Sequence[E.Model]) -> 
                          + f"{'mention acc.':>14}{'NIL':>6}")
             grid = ((None,) if cut == "cosine" else ()) + SIM_THRESHOLDS
             for t in grid:
-                f = (dict((f"{short_name(m)} alone", nearest_only(m.key)) for m in models)[name]
+                f = (dict((f"simple {short_name(m)}", nearest_only(m.key)) for m in models)[name]
                      if t is None else at(t))
                 cells = ""
                 for src in sources:
@@ -667,12 +667,12 @@ def sweep_lines(results: dict[str, L.LinkResult], models: Sequence[E.Model]) -> 
                      "recognition and linking, the lowest of equal ones): "
                      + ", ".join(f"{name} {t:.2f}" for name, t in chosen.items()))
         for m in models:
-            name = f"{short_name(m)} alone"
+            name = f"simple {short_name(m)}"
             if abs(chosen[name] - ALONE_THRESHOLD) > 1e-9:
                 lines.append(f"  PROBLEM: {name} chooses {chosen[name]:.2f} on the development "
                              f"chunks, but is reported at {ALONE_THRESHOLD}")
         reported = dict(approaches(s, models))
-        firsts = {f"{short_name(m)} alone": nearest_only(m.key) for m in models}
+        firsts = {f"simple {short_name(m)}": nearest_only(m.key) for m in models}
         answers = []
         for name, _cut, at in approaches_t:
             answers.append((f"{name}, reported", reported[name]))
@@ -704,8 +704,8 @@ def header_lines(results: dict[str, L.LinkResult]) -> list[str]:
              f"  new candidates: the {NEAREST} NCIt concepts of a fitting kind nearest "
              "to the mention as written (the cosine of the closest name), the last group of "
              f"enhanced GLinker's cascade; GLinker chooses, NIL below {s.nil_threshold}",
-             f"  an encoder alone: its nearest concept, NIL below a cosine of {ALONE_THRESHOLD} "
-             ""]
+             f"  simple SapBERT and simple BioLORD, an encoder alone: its nearest concept, NIL below "
+             f"a cosine of {ALONE_THRESHOLD}"]
     lines += [f"  {k}: {v}" for k, v in first.info.items() if k != "encoders fingerprint"]
     for r in results.values():
         if r.source:

@@ -606,8 +606,7 @@ def available_targets(cfg: Any) -> tuple[dict[str, list[str]], list[str]]:
     for etype, onts in cfg.get("coverage", "targets").items():
         keep = []
         for ont in onts:
-            path = cfg.kb_path(ONTOLOGY_FILES.get(ont, ""))
-            (keep if path and path.exists() else skipped).append(ont)
+            (keep if cfg.kb_present(ONTOLOGY_FILES.get(ont, "")) else skipped).append(ont)
         if keep:
             targets[etype] = keep
     return targets, skipped

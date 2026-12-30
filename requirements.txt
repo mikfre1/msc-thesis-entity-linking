@@ -1,6 +1,8 @@
-# The versions the thesis results were produced with (Python 3.10 to 3.13).
+# The versions the thesis results were produced with (Python 3.12 or 3.13).
 # torch first, from the index that matches the GPU, e.g. CUDA 12.4:
 #   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# or, on a Mac with Apple silicon or without a GPU:
+#   pip install torch==2.6.0
 pyyaml==6.0.3
 pymupdf==1.28.2
 lxml==6.1.2

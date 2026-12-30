@@ -1,7 +1,8 @@
 """Download the ontologies: NCIt for the linking, and NCBI Taxonomy and SNOMED CT
 for the coverage study.
 
-    python -m pipeline fetch-kb                       # NCIt (public)
+    python -m pipeline fetch-kb                       # NCIt (public), release NCIT_RELEASE
+    python -m pipeline fetch-kb --ncit-release latest # NCIt, the current release
     python -m pipeline fetch-kb --kb ncbi             # NCBI Taxonomy (public)
     python -m pipeline fetch-kb --kb snomed --api-key ...   # needs a UMLS licence
 
@@ -58,8 +59,16 @@ from typing import Any, Iterable
 NCBI_URL = "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz"
 NCBI_MEMBERS = ("names.dmp", "nodes.dmp")
 
-NCIT_URL = "https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/Thesaurus.FLAT.zip"
+NCIT_HOST = "https://evs.nci.nih.gov/ftp1/NCI_Thesaurus"
 NCIT_MEMBER = "Thesaurus.txt"
+#: The NCIt release downloaded by default, fixed so that two runs link to the
+#: same concepts. The thesis used the build that was current on 2026-09-20
+#: (213,083 concepts, archive sha256 621eaf229a1351ad...), which NCI's archive
+#: does not hold; this is the nearest archived release that has every one of
+#: its concepts. "latest" downloads the current release instead.
+NCIT_RELEASE = "26.08e"
+#: sha256 of that release's archive.
+NCIT_SHA256 = "645ad414c3a0b6ceecda66e132ca66055c15608f39508597c23a3a94b38309da"
 
 #: SNOMED CT International, monthly on the 1st. Bumping this is a version
 #: change: every SCTID is only interpretable against a named release.
@@ -77,6 +86,16 @@ APPROX_MB = {"ncbi": 70, "ncit": 30, "snomed": 900}
 
 def kb_root(cfg: Any) -> Path:
     return Path(cfg.work_root) / "kb"
+
+
+def ncit_urls(release: str) -> list[str]:
+    """Where a release may be, in the order tried. NCI keeps the releases of
+    the current year directly under archive/ and moves them to archive/<year>/
+    afterwards."""
+    if release == "latest":
+        return [f"{NCIT_HOST}/Thesaurus.FLAT.zip"]
+    name = f"{release}_Release/Thesaurus_{release}.FLAT.zip"
+    return [f"{NCIT_HOST}/archive/{name}", f"{NCIT_HOST}/archive/20{release[:2]}/{name}"]
 
 
 def snomed_url(release: str) -> str:
@@ -185,7 +204,8 @@ def fetch_ncbi(root: Path, force: bool = False, keep_archive: bool = False) -> P
     return target
 
 
-def fetch_ncit(root: Path, force: bool = False, keep_archive: bool = False) -> Path:
+def fetch_ncit(root: Path, force: bool = False, keep_archive: bool = False,
+               release: str = NCIT_RELEASE) -> Path:
     directory = root / "ncit"
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / NCIT_MEMBER
@@ -195,8 +215,23 @@ def fetch_ncit(root: Path, force: bool = False, keep_archive: bool = False) -> P
         return target
     directory.mkdir(parents=True, exist_ok=True)
     archive = directory / "Thesaurus.FLAT.zip"
-    _download(NCIT_URL, archive)
+    for url in ncit_urls(release):
+        try:
+            _download(url, archive)
+        except SystemExit:          # not found there
+            continue
+        # NCI's server answers a missing file with a web page, not an error
+        if zipfile.is_zipfile(archive):
+            break
+        archive.unlink()
+    else:
+        raise SystemExit(f"NCIt release {release!r} is not at {NCIT_HOST}. Name another one with "
+                         "--ncit-release, or --ncit-release latest for the current one.")
     digest = _sha256(archive)
+    note = ""
+    if release == NCIT_RELEASE and digest != NCIT_SHA256:
+        note = f"The archive differs from the expected {release} (sha256 {NCIT_SHA256[:16]}...)."
+        print(f"  WARNING: {note}")
     with zipfile.ZipFile(archive) as zf:
         name = next((n for n in zf.namelist() if n.endswith(NCIT_MEMBER)), None)
         if name is None:
@@ -204,8 +239,8 @@ def fetch_ncit(root: Path, force: bool = False, keep_archive: bool = False) -> P
         with zf.open(name) as src, target.open("wb") as dst:
             shutil.copyfileobj(src, dst)
     print(f"  extracted {NCIT_MEMBER}  ({target.stat().st_size / 1e6:.0f} MB)")
-    _stamp(directory, "NCI Thesaurus", f"ncit-{date.today().isoformat()}-sha256:{digest[:16]}",
-           NCIT_URL, digest)
+    version = date.today().isoformat() if release == "latest" else release
+    _stamp(directory, "NCI Thesaurus", f"ncit-{version}-sha256:{digest[:16]}", url, digest, note)
     if not keep_archive:
         archive.unlink()
     return target
@@ -262,7 +297,7 @@ def fetch_snomed(root: Path, api_key: str, release: str = SNOMED_RELEASE,
 
 def fetch(cfg: Any, which: Iterable[str] = ("ncbi", "ncit"), api_key: str | None = None,
           release: str = SNOMED_RELEASE, force: bool = False,
-          keep_archive: bool = False) -> list[str]:
+          keep_archive: bool = False, ncit_release: str = NCIT_RELEASE) -> list[str]:
     """Fetch into ``<work_root>/kb``. Returns report lines (no key, no paths
     beyond the work directory)."""
     root = kb_root(cfg)
@@ -286,7 +321,7 @@ def fetch(cfg: Any, which: Iterable[str] = ("ncbi", "ncit"), api_key: str | None
         if name == "ncbi":
             fetch_ncbi(root, force, keep_archive)
         elif name == "ncit":
-            fetch_ncit(root, force, keep_archive)
+            fetch_ncit(root, force, keep_archive, ncit_release)
         else:
             fetch_snomed(root, api_key or "", release, force, keep_archive)
         stamp = root / name / "kb_version.json"
@@ -305,7 +340,7 @@ def status_lines(cfg: Any) -> list[str]:
         if path is None:
             out.append(f"{label:<8} not configured")
             continue
-        if not path.exists():
+        if not cfg.kb_present(key):
             out.append(f"{label:<8} {'MISSING':<8} {path}")
             continue
         # Only ever the stamp beside THIS ontology: falling back to the parent

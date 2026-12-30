@@ -35,7 +35,7 @@ try:
     import yaml
 except ImportError as exc:  # pragma: no cover - environment problem, not logic
     raise SystemExit(
-        "pyyaml is not installed. Run: pip install -r requirements.lock"
+        "pyyaml is not installed. Run: pip install -r requirements.txt"
     ) from exc
 
 #: The repository, i.e. the parent of pipeline/.
@@ -617,6 +617,12 @@ class Config:
             return None
         return self.work_root / default
 
+    def kb_present(self, key: str) -> bool:
+        """Whether an ontology is on disk. An empty directory, as a failed
+        download leaves behind, does not count."""
+        path = self.kb_path(key)
+        return path is not None and (path.is_file() or (path.is_dir() and any(path.iterdir())))
+
     def coverage_problems(self) -> list[str]:
         """What stops the coverage step before it starts: every ontology a
         target names must have its file on disk."""
@@ -643,7 +649,7 @@ class Config:
                 path = self.kb_path(need[ont])
                 if path is None:
                     problems.append(f"kb.{need[ont]} is not set (needed for {ont})")
-                elif not path.exists():
+                elif not self.kb_present(need[ont]):
                     how = ("python -m pipeline fetch-kb --kb snomed --api-key ..."
                            if need[ont] == "snomed_release" else
                            f"python -m pipeline fetch-kb --kb {ont.split('_')[0]}")

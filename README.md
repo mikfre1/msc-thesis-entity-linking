@@ -22,12 +22,14 @@ concepts, GLinker's bi-encoder scores them, and fixed rules choose one concept
 or NIL. Varying the candidate search and the choice gives the **eight
 approaches** compared for RQ1:
 
-| chooses by | simple: exact NCIt names | enhanced: all rules and the cascade |
+| approach | candidates | choice |
 |---|---|---|
-| the lookup's order | simple dictionary (the baseline) | enhanced dictionary |
-| GLinker's model | simple GLinker | enhanced GLinker |
-| SapBERT | simple SapBERT | enhanced GLinker + SapBERT |
-| BioLORD | simple BioLORD | enhanced GLinker + BioLORD |
+| simple dictionary (the baseline) | exact NCIt names | the lookup's order |
+| simple GLinker | exact NCIt names | GLinker's model |
+| simple SapBERT, simple BioLORD | all names of the fitting concepts | the nearest by the encoder's cosine similarity, NIL below 0.9 |
+| enhanced dictionary | all rules and the cascade | the lookup's order |
+| enhanced GLinker | all rules and the cascade | GLinker's model |
+| enhanced GLinker + SapBERT, enhanced GLinker + BioLORD | the same, and the encoder's ten nearest concepts where the cascade finds none | GLinker's model |
 
 The linked corpus is then searched with BM25, with and without the concepts of
 each approach, and with the embedding models BGE-M3, SapBERT and BioLORD
@@ -51,12 +53,21 @@ file.
 
 ## Setup
 
-Python 3.10 to 3.13. Install torch first, the build that matches the GPU (the
-thesis ran torch 2.6.0 with CUDA 12.4 on a 16 GB GPU), then the rest:
+Python 3.12 or 3.13. Install torch first. With an NVIDIA GPU on Linux or
+Windows, take the build that matches it (the thesis ran torch 2.6.0 with CUDA
+12.4 on a 16 GB GPU):
 
 ```bash
 pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 ```
+
+On a Mac with Apple silicon, or without a GPU:
+
+```bash
+pip install torch==2.6.0
+```
+
+Then the rest:
 
 ```bash
 pip install -r requirements.txt
@@ -67,7 +78,8 @@ pip install -e .
 ```
 
 The tests run without a GPU, a model or the corpus, on a synthetic corpus in
-`tests/fixtures/` and a miniature NCIt:
+`tests/fixtures/` and a miniature NCIt. Two of them need GLinker's model and are
+skipped until it has been downloaded:
 
 ```bash
 python -m pytest tests
@@ -84,12 +96,24 @@ repository. The script builds the corpus files and runs every step:
 bash example/run_example.sh ~/entity-linking-example
 ```
 
-It downloads NCIt and the five models (about 8 GB) on the first run. On a CPU
+It downloads NCIt and the five models (about 10 GB) on the first run. On a CPU
 it takes about an hour, most of it encoding NCIt's names for SapBERT and
 BioLORD. The reports land in `~/entity-linking-example/reports/`. The numbers
 describe the invented texts only; they are not the thesis results. The one
 setting the example changes is the shortest chunk kept, 20 words instead of
 150, because the invented documents are short.
+
+## The NCIt release
+
+The thesis used the NCIt build that was current on 20 September 2026 (213,083
+concepts; sha256 of the archive `621eaf229a1351ad...`). NCI's archive does not
+hold that build, so `fetch-kb` downloads release **26.08e**, the nearest
+archived one that has every concept of it. It has 441 concepts more, and some
+names and definitions differ, so single links can differ from those of the
+thesis. `--ncit-release` takes another release, or `latest`; to use a
+`Thesaurus.txt` already on disk, set `kb.ncit_thesaurus` in the configuration.
+The release is recorded in `kb_version.json` beside the file and printed in the
+`coverage` report.
 
 ## Running it on the corpus
 
@@ -107,7 +131,7 @@ python -m pipeline --config config.yaml <step> [options]
 | `convert` | inventory of the folders, then every document in scope to text with typed blocks | Data: the data set |
 | `language` | two language identifiers for every block | Data: the data set |
 | `stats` | the tables of the data chapter (`outputs/stats/`) | Data |
-| `fetch-kb` | downloads NCIt (`--kb ncbi snomed` for the coverage study) | |
+| `fetch-kb` | downloads NCIt 26.08e (`--kb ncbi snomed` for the coverage study) | |
 | `ner` | GLiNER-BioMed over every record | Methods: entity recognition |
 | `coverage` | how many mentions NCBI Taxonomy, SNOMED CT and NCIt can name | Data: ontologies |
 | `link --split dev`, then `--split test --final` | the four approaches without an encoder on the gold chunks | Results: RQ1 |
@@ -132,7 +156,10 @@ can be stopped and started again without losing work.
 **The test split is run once.** `link`, `link-encoders`, `retrieval`,
 `retrieval-encoders` and `representation` refuse the test split without
 `--final`, and all but `link` refuse a second test run in the same work
-directory, so that no setting is ever tuned on the test chunks. `link` would run
+directory, so that no setting is ever tuned on the test chunks. One setting was
+added after the first test run: the NIL threshold of simple SapBERT and simple
+BioLORD, chosen on the development chunks and applied to the stored test answers.
+The `link-encoders` report gives both, as the thesis does. `link` would run
 again and overwrite its stored test run, so run it on the test split only once.
 `--read-back` prints the report of a
 stored run again without running anything. The `link` step also refuses a
